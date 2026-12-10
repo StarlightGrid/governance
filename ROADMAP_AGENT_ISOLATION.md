@@ -1,0 +1,17 @@
+# Roadmap: agent isolation
+
+> Companion to `STARLIGHT_ROADMAP.md`. These deliverables narrow what each agent can touch, beyond the single workshop-wide sandbox in main roadmap 0.18. They use the same format and rules as the main roadmap: one card each, with a "Done when" that `[test-engineer]` writes as a failing test first. Numbers use the prefix `I` so they do not collide with the main roadmap. Status: **to do, not scheduled.**
+
+| # | Deliverable | Depends on | Done when |
+| :--- | :--- | :--- | :--- |
+| I.1 | **Least-privilege sandbox per agent.** Agents get only the access their job needs. Start from the deny-by-default sandbox in 0.18 and give each agent profile (or each pipeline stage) its own allowed write paths, network allowlist and tools. For example, a reviewer gets read-only access and no push credentials, and only the agents that publish get the package token | 0.18 | A test reviewer agent cannot write a file or push, a test builder agent can write only inside its own working folder, and each profile's allowed paths are listed in one reviewable file |
+| I.2 | **Delete guard.** Agents may delete only files they created in the current run, or files inside their own worktree. Deleting anything else in the workspace is refused and recorded in the ledger. Permanent deletes (`rm`) of paths outside a worktree need an operator approval | 0.18, I.1 | A test agent's attempt to delete a file it did not create is refused and recorded, and deleting its own scratch file succeeds |
+| I.3 | **Git worktrees, used with intent.** Each agent task works in its own git worktree on its own branch, created when the task starts and removed when it is merged or abandoned. Concurrent agents never share a working folder, and a repository's main checkout is never edited directly. Decide where worktrees live (inside the workspace, outside the repository's own folder) and how stale ones are cleaned up | 0.13, I.1 | Two agents edit the same repository at once without touching each other's files, a finished task leaves no worktree behind, and the main checkout stays clean |
+| I.4 | **Worktree-aware sandbox.** The sandbox allows writes to a task's own worktree and nowhere else in the repository, so isolation by folder and isolation by branch agree | I.1, I.3 | A test agent can write inside its worktree and is refused in the main checkout and in another agent's worktree |
+| I.5 | **Back up before deleting.** Before an agent deletes or overwrites a file that is not inside its own worktree or a scratch folder, the harness copies it to a holding folder (`trash`, outside the repositories), records the original path and the time in the ledger, and keeps it for a set number of days. The operator can restore it with one command. Deletes go through the harness, not raw `rm`, so this cannot be skipped by accident | I.2 | A test agent deletes a tracked file and an untracked one, both are recoverable from the holding folder with their original paths, and the ledger names who deleted them and when |
+
+## Notes
+
+- I.2 and I.5 were raised by the operator after a file was deleted by mistake during setup work, with no way to get it back. Recovery is the point: a refusal (I.2) stops most mistakes, and a backup (I.5) covers the rest.
+- The point of I.1 to I.4 is that a mistake or a bad instruction by one agent should be limited to what that agent was given.
+- Worktrees also match how the pipeline is meant to run: several agents in parallel on separate branches, with the operator approving what merges.
