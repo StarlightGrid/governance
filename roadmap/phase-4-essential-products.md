@@ -57,6 +57,3 @@ Each product starts with its own Gate 1 interview, which refines the seed delive
 | 4D.4 | Opt-in heartbeat receiver (Developer Hub tier) | Opt-out sends nothing |
 | 4D.5 | MCP tools for `[product-scout]` and `[data-analyst]` | `[product-scout]` drafts an Incubator card from rollups only; `[data-analyst]` produces a findings report from rollups only |
 | 4D.6 | UI (Desktop and Mobile) | E2E on both profiles |
-
----
-

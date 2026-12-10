@@ -32,8 +32,3 @@
 | 0.24 | **`Initialize` convention check:** a zero-token check that every repository has an executable `Initialize.command` that supports `--check`, is idempotent, and prints its steps (Charter 2.16); the `template` repository ships one | 0.21 | A repository without it, or one that fails `--check` twice in a row with different results, fails the check |
 | 0.25 | **Governance split and reference check:** the Charter becomes `charter/`, one file per section (sections 3 and 9 one file per subsection) plus an index, with every section number unchanged; the Review Tracker moves to its own file; the roadmap becomes `roadmap/`, one file per phase plus an index; the old file names stay as short pointers. A zero-token checker (`claude-library/tools/charter_check.py`) verifies that every "Charter" clause reference in every workspace repository, and every link in the two indexes, resolves. The Playbook tells agents to read the index, then only the sections they need (plan: `claude-library/specs/0.25-governance-split.md`) | 0.1 | Concatenating the new files reproduces the old ones byte for byte before the link edits; the checker exits 0 on the workspace and 1 on a broken reference or index link; no file except the two pointers and the plan names the old files |
 | 0.14 | **Org branch rules:** no force-push or deletion on `main`, pull requests with passing checks required, employee account cannot bypass; verify plan support (Charter 6.4.4) | 0.12 | The agent account's force-push to `main` is rejected; a plan limitation, if any, is recorded with a fallback |
-
----
-
----
-

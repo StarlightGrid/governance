@@ -32,6 +32,3 @@
   - 7.8.1 Before starting a stage, Studio requires its p80 estimate to fit in the remaining admission budget of the current window. Otherwise it sleeps until the window resets. The reset time is parsed from the rate-limit response, or defaults to the window start plus the configured session length (currently 5 hours).
   - 7.8.2 If a rate limit is hit mid-stage, Studio checkpoints (7.5) and sleeps.
   - 7.8.3 `[architect]` must split any card whose largest stage p80 exceeds 50% of the session budget, so that every card can complete within a single window.
-
----
-

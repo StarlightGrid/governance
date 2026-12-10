@@ -93,6 +93,3 @@ Every agent in the enterprise MUST obey these hard constraints.
   - 2.16.2 **Rules.** It prints every step in plain language, installs nothing without the operator's consent, is idempotent (safe to run again, never overwriting keys or data), accepts `--check` to report without changing anything, never asks for or logs a secret, and stops with a clear message on failure.
   - 2.16.3 **Code repositories.** For a code repository (for example `core`), `Initialize` restores dependencies, runs the environment check (`scripts/check-env.sh`), and runs the build and tests once.
   - 2.16.4 **Entry name.** The name `Initialize.command` is fixed. A change to it is a Charter change.
-
----
-

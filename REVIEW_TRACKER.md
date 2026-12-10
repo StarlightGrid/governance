@@ -1,8 +1,10 @@
-## 11. Review Tracker
+# Charter Review Tracker
+
+This file records the review of the [Charter](charter/README.md). It is not part of the Charter.
 
 Living checklist of every finding from the charter review. `[x]` means addressed in this document; `[ ]` means still open. Update this list whenever an item changes status.
 
-### 11.1 High-Impact Findings
+## High-Impact Findings
 
 - [x] **Scope vs. capacity.** Superseded: the earlier "no light lane" decision is replaced by adaptive routing (3.2.7). The CEO's manual off always wins; otherwise a routing matrix of signals with yes/no tests decides which agents run, with floors for review, tests, and public pushes. Dispatch is never a judgment call.
 - [ ] **Measure real cost.** Calibrate the ledger on the first cards and re-assess Phase 1 sizing against actual token costs (7.6, 7.7).
@@ -49,7 +51,7 @@ Living checklist of every finding from the charter review. `[x]` means addressed
 - [x] **Tenant-filter test.** Added fitness test 8.10.6, and referenced it in 10.4.
 - [x] **`FluentAssertions` license.** Replaced with `AwesomeAssertions` and added a license re-check on upgrades (4.1, 4.2.5).
 
-### 11.2 Medium Findings
+## Medium Findings
 
 - [x] **Naming enforcement.** Reclassified as an agent guideline, review-enforced (2.3, 8.9, 10.2.4).
 - [x] **Mutability enforcement.** Reclassified as an agent guideline. CI checks only `sealed` (8.10.3, 10.2.4).
@@ -65,17 +67,17 @@ Living checklist of every finding from the charter review. `[x]` means addressed
 - [x] **Hosted SQLite ceiling and exit path** drafted (9.2.1).
 - [ ] **Validate the Hosted SQLite thresholds with a load test** (Phase 3, roadmap 3.32).
 
-### 11.3 Gaps in the Definition of Done
+## Gaps in the Definition of Done
 
 - [x] Dependency vulnerability scanning and SBOM (10.8).
 - [x] Accessibility checks and performance budgets, using Lighthouse (10.9). *`axe-core` was avoided because it is MPL-2.0.* Tune the thresholds after the first products ship.
 - [x] Backup, restore, and upgrade tests (10.10).
 - [x] E2E runs in both `SelfHosted` and `Hosted` modes (10.5).
 
-### 11.4 Scope and Roadmap
+## Scope and Roadmap
 
 - [x] **Example projects reclassified** as illustrations of Core capabilities, not planned products (scope note, 9.1.1, 9.4.1 d).
-- [x] **Phased roadmap with small deliverables** in `STARLIGHT_ROADMAP.md`, phases 0 to 6 (9.4).
+- [x] **Phased roadmap with small deliverables** in [roadmap/README.md](roadmap/README.md), phases 0 to 6 (9.4).
 - [x] **Public website deferred.** Phase 6 starts only on CEO instruction after Core Complete (1.1.3).
 - [x] **Phase 5 scope answered.** `sqlite`, `logger`, `status`, and `analytics` are real products, built in order of importance as enterprise-essential products in Phase 4 (9.4.6).
 - [x] **First product is the agentic pipeline** (`kanban-board` and `agent-studio`), built in Phase 2 on a minimal Core slice from Phase 1 (9.4.1 e).

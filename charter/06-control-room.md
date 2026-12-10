@@ -60,6 +60,3 @@ Any card bouncing between `[code-reviewer]`/`[quality-assurance]`/`[security]` a
   - (e) A screening pass (Fast tier, no tools) reports high confidence that the card is safe.
 
 6.5.6 Every release decision is logged on the card with its reasons. The CEO can audit these decisions and can raise the threshold to gate all cards.
-
----
-

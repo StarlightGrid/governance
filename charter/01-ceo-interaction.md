@@ -49,7 +49,4 @@ Every product moves through the same nine lifecycle phases. A phase may not star
 | L7 | Launch (Gate 2) | CEO | "Approve Launch" command | Approval recorded |
 | L8 | Operate | `[system-administrator]`, `[release-operations]`, `[triage]`, `[product-scout]` | Production promotion; triage and feedback loop | Continuous |
 
-Phases L6 to L8 apply only from Phase 6 (Section 9.4). Before then, a product's "launch" is its release to the local feed and GitHub Packages, as listed in `STARLIGHT_ROADMAP.md`.
-
----
-
+Phases L6 to L8 apply only from Phase 6 (Section 9.4). Before then, a product's "launch" is its release to the local feed and GitHub Packages, as listed in [the roadmap](../roadmap/README.md).

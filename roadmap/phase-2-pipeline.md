@@ -35,6 +35,3 @@
 | 2.22 | **Ideas import:** import the operator's `operator/ideas.md` into the Board's Idea Incubator column, including ideas about Starlight Grid itself, then retire the file | 2.7 | Every idea in the file is an Incubator card with its text intact, and the file is replaced by a one-line pointer to the board |
 | 2.18 | **Studio Handover:** import the runner ledger and replace the bootstrap runner | 2.13, 2.15, 2.17 | Handover criteria in Charter 9.4.4 are met |
 | 2.19 | **First dogfood run:** Studio executes the first Phase 3 deliverable end to end | 2.18 | The deliverable reaches Done with no CEO involvement beyond Charter 1.1 |
-
----
-

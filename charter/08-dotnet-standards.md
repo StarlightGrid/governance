@@ -83,6 +83,3 @@ Starlight.<Module>.sln
 8.10.4 Uses `IServiceProvider` service location, `DateTime.UtcNow`, `Guid.NewGuid()`, `.Result`, or `.Wait()` in banned layers (enforced by `NetArchTest` plus `Microsoft.CodeAnalysis.BannedApiAnalyzers`).
 8.10.5 References Entity Framework Core anywhere in the solution.
 8.10.6 Omits `{{TenantFilter}}` from a tenant-owned query. The test scans every embedded `.sql` template, and any statement that reads or writes a table backing an `ITenantEntity` MUST contain `{{TenantFilter}}`. System tables (e.g., `_starlight_migrations`) may be exempted only through an explicit allowlist in the test, with a written justification.
-
----
-

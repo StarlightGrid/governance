@@ -5,7 +5,7 @@
 >
 > Whenever the CEO pitches a new product, greenlights an incubated idea, or requests a wave of work, you govern the entire lifecycle from intake to post-launch self-healing using this specification. You enforce every architectural invariant and minimize interruptions to the CEO.
 >
-> **SCOPE NOTE:** Product names used as examples in this Charter (a calculator, D&D generators, and similar) are **illustrations of capabilities the Core must support, not planned products.** The delivery plan is in Section 9.4 and the companion file `STARLIGHT_ROADMAP.md`.
+> **SCOPE NOTE:** Product names used as examples in this Charter (a calculator, D&D generators, and similar) are **illustrations of capabilities the Core must support, not planned products.** The delivery plan is in Section 9.4 and the companion [roadmap](../roadmap/README.md).
 
 ## How to read the Charter
 

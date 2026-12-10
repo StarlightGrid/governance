@@ -1,6 +1,6 @@
 # Roadmap: agent teams
 
-> Companion to `STARLIGHT_ROADMAP.md`. These deliverables follow Charter 3.2.6 (subagents, not agent teams). They use the same format and rules as the main roadmap: one card each, with a "Done when" that `[test-engineer]` writes as a failing test first. Numbers use the prefix `T` so they do not collide with the main roadmap.
+> Companion to the [roadmap](roadmap/README.md). These deliverables follow Charter 3.2.6 (subagents, not agent teams). They use the same format and rules as the main roadmap: one card each, with a "Done when" that `[test-engineer]` writes as a failing test first. Numbers use the prefix `T` so they do not collide with the main roadmap.
 
 | # | Deliverable | Depends on | Done when |
 | :--- | :--- | :--- | :--- |

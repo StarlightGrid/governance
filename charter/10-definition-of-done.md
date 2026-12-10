@@ -43,6 +43,3 @@ Before any card moves to `Done` or triggers Gate 2 Launch Sign-Off, the pipeline
   - 10.13.4 **Token and context limits:** stage inputs are sized to the model's context window, oversized inputs are summarized or split by `[architect]`, and a context-overflow error is a recoverable event, never a silent truncation.
 
 10.14 **Launch readiness (Gate 2 only, Phase 6).** SEO and AEO assets, owned by `[search-optimization]` (`sitemap.xml`, `robots.txt`, JSON-LD structured data, `llms.txt`, Open Graph images, favicon, optimized images), SPF, DKIM, and DMARC passing, privacy policy and terms published (drafted by `[compliance]`, approved by the CEO), alerting and uptime monitoring live with a named recipient, billing alerts and spend caps set, a key-rotation runbook in place, and a tested rollback and restore. Roadmap 6.10 to 6.18 produce the evidence.
-
----
-

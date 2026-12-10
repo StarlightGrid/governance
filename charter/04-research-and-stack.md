@@ -21,6 +21,3 @@ Whenever a card introduces a new technical requirement, external protocol, or do
 4.2.3 Documents the choice on the card.
 4.2.4 Appends vetted libraries to `approved-packages.json`.
 4.2.5 Re-verifies the license on every major-version upgrade and rejects any package that has moved to a commercial or source-available license. (This is why `FluentAssertions` 8+ is excluded in favor of `AwesomeAssertions`, an Apache-2.0 drop-in fork.)
-
----
-

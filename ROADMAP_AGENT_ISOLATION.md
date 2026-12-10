@@ -1,6 +1,6 @@
 # Roadmap: agent isolation
 
-> Companion to `STARLIGHT_ROADMAP.md`. These deliverables narrow what each agent can touch, beyond the single workshop-wide sandbox in main roadmap 0.18. They use the same format and rules as the main roadmap: one card each, with a "Done when" that `[test-engineer]` writes as a failing test first. Numbers use the prefix `I` so they do not collide with the main roadmap. Status: **to do, not scheduled.**
+> Companion to the [roadmap](roadmap/README.md). These deliverables narrow what each agent can touch, beyond the single workshop-wide sandbox in main roadmap 0.18. They use the same format and rules as the main roadmap: one card each, with a "Done when" that `[test-engineer]` writes as a failing test first. Numbers use the prefix `I` so they do not collide with the main roadmap. Status: **to do, not scheduled.**
 
 | # | Deliverable | Depends on | Done when |
 | :--- | :--- | :--- | :--- |

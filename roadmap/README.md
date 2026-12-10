@@ -1,8 +1,8 @@
 # STARLIGHT GRID — DELIVERY ROADMAP
 
-> Companion to `STARLIGHT_MASTER_SPEC.md` (the "Charter"). The Charter defines the rules and the phases (Section 9.4). This file breaks each phase into **small, agent-drivable deliverables**. It changes often; the Charter does not.
+> Companion to the [Charter](../charter/README.md). The Charter defines the rules and the phases (Section 9.4). These files break each phase into **small, agent-drivable deliverables**. They change often; the Charter does not.
 >
-> **How agents use this file**
+> **How agents use these files**
 > - `[architect]` seeds board cards for a phase from the tables below, in dependency order.
 > - Each deliverable is **one card, or an epic of at most 3 cards**, sized to fit one quota window (Charter 7.8.3). `[architect]` splits any that do not fit.
 > - The "Done when" column is the acceptance criteria. `[test-engineer]` writes these as failing tests first (Charter 2.12), then implementers make them pass.

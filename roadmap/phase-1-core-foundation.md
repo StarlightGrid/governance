@@ -101,6 +101,3 @@
 | 1.48 | **Template: Angular PWA skeleton** on the UI kit, embedded into `wwwroot`; single-file publish for four targets | 1.47 | A generated module publishes to one binary per target, and boots offline |
 | 1.49 | **Template: Playwright harness** (Desktop `1920x1080` and Mobile `390x844`) with a sample spec | 1.48 | The sample spec passes against the compiled binary |
 | 1.50 | **Template: repo hygiene files:** `README`, `LICENSE`, `SECURITY.md`, `TELEMETRY.md`, workflows, `gitleaks` config | 1.47 | The generated repo passes `gitleaks` and the doc checks |
-
----
-

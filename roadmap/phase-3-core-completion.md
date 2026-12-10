@@ -91,6 +91,3 @@
 | 3.50 | **Agent definition sync service:** watches `claude-library` and updates the generated `.claude/` copies (agents, skills, commands, hooks) in each working repository when definitions change. Never edits `claude-library`. Replaces the temporary manual copy from 0.1 (Charter 7.3.2a) | 2.1 | A change in `claude-library` updates every `.claude/` copy; a hand-edited copy is detected and overwritten |
 | 3.51 | **Workshop update tooling** (shown in Nexus): reports each workshop repository as clean, modified, or diverged against its upstream, and updates clean ones to the latest verified release (`Stable` by default). A modified or diverged repository is never overwritten: it shows both sides of the change, trial-merges in a throwaway copy, runs the tests, and waits for approval. Claude-assisted risk summaries are advice only and are deferred (Charter 2.13.13) | 0.23, 3.50 | A clean fixture updates automatically; a modified fixture is left untouched and reported; a fixture with a conflict reports it without changing anything |
 | 3.43 | **Core Complete Report** to the CEO Inbox | 3.42 | Report includes the coverage matrix, ledger costs, forecast accuracy, and known risks |
-
----
-

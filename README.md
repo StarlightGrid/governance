@@ -6,11 +6,14 @@ The rules and the plan for Starlight Grid: the Charter and the roadmap.
 
 | Path | Purpose |
 | :--- | :--- |
-| `STARLIGHT_MASTER_SPEC.md` | The Charter: rules, roles, standards, and the Definition of Done. |
-| `STARLIGHT_ROADMAP.md` | The phased delivery plan, in small numbered deliverables. |
+| `charter/` | The Charter: rules, roles, standards, and the Definition of Done. Start at `charter/README.md`. |
+| `roadmap/` | The phased delivery plan, in small numbered deliverables. Start at `roadmap/README.md`. |
+| `REVIEW_TRACKER.md` | The review of the Charter: every finding and its status. |
 | `ROADMAP_AGENT_TEAMS.md` | Deliverables that follow from the decision to use subagents, not agent teams (Charter 3.2.6). |
 | `ROADMAP_AGENT_ISOLATION.md` | Deliverables to limit what each agent can touch: per-agent sandboxes, a delete guard, and git worktrees. To do, not scheduled. |
 | `PUBLICATION_POLICY.md` | What must never be pushed to any repository, and where it lives instead. |
+
+The old single-file names for the Charter and the roadmap are short pointers to these folders, kept so old links still work.
 
 ## Want to run Starlight Grid?
 
