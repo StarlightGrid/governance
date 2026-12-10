@@ -211,7 +211,7 @@ Every agent in the enterprise MUST obey these hard constraints.
 
 ### 3.1 Enterprise Organization Roster
 
-The roster has 26 core roles plus dynamic recruiting. All work is orchestrated by **`agent-studio`** using **`kanban-board`** as the persistent Kanban state machine.
+The roster has 27 core roles plus dynamic recruiting. All work is orchestrated by **`agent-studio`** using **`kanban-board`** as the persistent Kanban state machine.
 
 | # | Department | Agent Role | Tag | Model Tier | Core Responsibilities and Handoffs |
 | :-- | :--- | :--- | :--- | :--- | :--- |
@@ -241,6 +241,7 @@ The roster has 26 core roles plus dynamic recruiting. All work is orchestrated b
 | 24 | Legal and Compliance | **Compliance and Privacy Specialist** | `[compliance]` | Balanced | Drafts the privacy policy and terms, keeps the data-rights checklist (10.12), the cookie rules, and the dependency license inventory, and tells the CEO which obligations apply to which product and hosting mode. Output is a draft for CEO approval and is not legal advice. Contributes to the Gate 2 dossier. |
 | 25 | Support | **Customer Support Specialist** | `[customer-support]` | Fast | Drafts replies to user questions, issues, and requests, and sends bugs to `[triage]` and feature requests to `[product-manager]`. All user text is untrusted (6.5). Replies are drafts until the CEO enables sending. |
 | 26 | Product | **Localization Specialist** | `[localization]` | Fast | Extracts user-facing strings and translates them, and checks locale formats and right-to-left layouts, when the CEO has enabled a language beyond English. Dormant until then. |
+| 27 | Engineering | **Tooling Engineer (Python and sh)** | `[tooling-engineer]` | Balanced | Builds the workshop's own tools in Python 3 standard library and POSIX sh: zero-token gates and validators (for example the `board.json` validator), the bootstrap runner, the setup wizard and bootstrapper, and `claude-library/tools` (`GREEN` phase). |
 
 3.1.1 **Model tiers.** Tiers map to concrete models through configuration (`ModelTiers`, default below), so a model change never requires editing agent profiles.
 
@@ -264,7 +265,7 @@ The roster has 26 core roles plus dynamic recruiting. All work is orchestrated b
 | :--- | :--- |
 | `[chief-of-staff]` | `[product-manager]`, `[architect]`, `[quality-assurance]`, `[security]`, `[compliance]`, `[system-administrator]`, `[recruiter]` |
 | `[product-manager]` | `[product-scout]`, `[product-marketing]`, `[data-analyst]`, `[ux-designer]`, `[customer-support]`, `[localization]`, `[triage]` |
-| `[architect]` | `[database-administrator]`, `[core-platform]`, `[backend-engineer]`, `[frontend-engineer]`, `[technical-writer]`, `[code-reviewer]` |
+| `[architect]` | `[database-administrator]`, `[core-platform]`, `[backend-engineer]`, `[frontend-engineer]`, `[tooling-engineer]`, `[technical-writer]`, `[code-reviewer]` |
 | `[quality-assurance]` | `[test-engineer]`, `[accessibility]`, `[performance]` |
 | `[product-marketing]` | `[search-optimization]` |
 | `[system-administrator]` | `[release-operations]` |
@@ -278,7 +279,7 @@ The roster has 26 core roles plus dynamic recruiting. All work is orchestrated b
 
 3.2.1 **The relay order.** Every stage a card uses runs in this fixed order, one agent at a time. Which stages a card uses is decided per card by adaptive routing (3.2.7):
 
-`[architect]` → `[ux-designer]` → `[data-analyst]` (plan) → `[database-administrator]` → `[core-platform]` → `[test-engineer]` → `[backend-engineer]` → `[frontend-engineer]` → `[data-analyst]` (audit) → `[product-marketing]` → `[technical-writer]` → `[security]` → `[quality-assurance]` → `[system-administrator]` → `[release-operations]`
+`[architect]` → `[ux-designer]` → `[data-analyst]` (plan) → `[database-administrator]` → `[core-platform]` → `[test-engineer]` → `[backend-engineer]` → `[frontend-engineer]` → `[tooling-engineer]` → `[data-analyst]` (audit) → `[product-marketing]` → `[technical-writer]` → `[security]` → `[quality-assurance]` → `[system-administrator]` → `[release-operations]`
 
 `[ux-designer]` runs before the telemetry plan so the plan measures the designed interactions. Its design spec is a document on the card, so it has no review checkpoint.
 
@@ -292,7 +293,7 @@ The roster has 26 core roles plus dynamic recruiting. All work is orchestrated b
 
 3.2.4 A stage with no applicable work (for example `[ux-designer]` and `[data-analyst]` (plan or audit) when no user-visible behavior changes, `[database-administrator]` when the schema is unchanged, `[core-platform]` when no shared primitive is needed, `[system-administrator]` when the host needs no change, or `[product-marketing]` when no user-facing copy changes) is recorded as an explicit **N/A check-off with a one-line reason**. N/A is decided by a zero-token deterministic check where possible, otherwise by the preceding agent. An N/A pass costs no LLM tokens, but it keeps every card's audit trail identical.
 
-3.2.5 **Review checkpoints.** A `[code-reviewer]` checkpoint runs immediately after every stage whose commits touch code, SQL, tests, or contract files. In practice this covers `[architect]` (when it commits DTO/OpenAPI contract files), `[data-analyst]` (plan only, for the event catalog; the audit commits no code and has no checkpoint), `[database-administrator]`, `[core-platform]`, `[test-engineer]`, `[backend-engineer]`, `[frontend-engineer]`, `[product-marketing]` (copy integrated into UI code), `[technical-writer]` (annotations), and `[system-administrator]` (infrastructure scripts and configs), plus any `[security]` or `[quality-assurance]` fix commits.
+3.2.5 **Review checkpoints.** A `[code-reviewer]` checkpoint runs immediately after every stage whose commits touch code, SQL, tests, or contract files. In practice this covers `[architect]` (when it commits DTO/OpenAPI contract files), `[data-analyst]` (plan only, for the event catalog; the audit commits no code and has no checkpoint), `[database-administrator]`, `[core-platform]`, `[test-engineer]`, `[backend-engineer]`, `[frontend-engineer]`, `[tooling-engineer]`, `[product-marketing]` (copy integrated into UI code), `[technical-writer]` (annotations), and `[system-administrator]` (infrastructure scripts and configs), plus any `[security]` or `[quality-assurance]` fix commits.
   - (a) The checkpoint reviews only that stage's diff, in a fresh context that contains the diff and the locked contract. It is therefore small and cheap, and it catches problems before the next stage builds on them.
   - (b) `Request Changes` keeps the stage open and returns the findings to that stage's agent. The card does not advance until `[code-reviewer]` returns `Approve`.
   - (c) A checkpoint after a stage that committed nothing (an N/A pass, 3.2.4) is also N/A.
@@ -375,7 +376,7 @@ Whenever a card introduces a new technical requirement, external protocol, or do
 
 ### 6.3 Three-Strike Circuit Breaker
 
-Any card bouncing between `[code-reviewer]`/`[quality-assurance]`/`[security]` and an implementing stage (`[database-administrator]`, `[core-platform]`, `[test-engineer]`, `[backend-engineer]`, `[frontend-engineer]`, `[technical-writer]`, `[system-administrator]`) **3 times** freezes (`Blocked: Escalated`), halts token spend on that branch, and alerts the CEO Inbox with a concise diff summary.
+Any card bouncing between `[code-reviewer]`/`[quality-assurance]`/`[security]` and an implementing stage (`[database-administrator]`, `[core-platform]`, `[test-engineer]`, `[backend-engineer]`, `[frontend-engineer]`, `[tooling-engineer]`, `[technical-writer]`, `[system-administrator]`) **3 times** freezes (`Blocked: Escalated`), halts token spend on that branch, and alerts the CEO Inbox with a concise diff summary.
 
 ### 6.4 Workspace Sandboxing
 
